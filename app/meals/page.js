@@ -5,6 +5,11 @@ import Link from 'next/link';
 import MealsGrid from "../components/meals/meals-grid";
 import {getAllMeals} from "../lib/meals";
 
+export const metadata={
+     title : "All Meals",
+     description : "Browse the delicious meals shaerd by vibrant community"
+}
+
 async function Meals (){
 const meals=await getAllMeals();
 return <MealsGrid meals={meals}/>

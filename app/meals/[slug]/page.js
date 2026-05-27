@@ -2,6 +2,17 @@ import classes from "./page.module.css";
 import { getMeal } from "../../lib/meals";
 import Image from "next/image";
 
+export async function generateMetadata({params}){
+  
+  const meal=await getMeal(params.slug);
+
+  return {
+    title : meal.title,
+    description: meal.summary
+  }
+}
+
+
 export default async function MealsDetailsPage({ params }) {
   const meal = await getMeal(params.slug);
 
